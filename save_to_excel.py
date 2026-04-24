@@ -111,20 +111,28 @@ def get_months_activity(access_token, month, year):
 if __name__ == "__main__":
     #before = "1/7/2025"
     #after = "1/6/2025"
-    if(len(sys.argv) > 1 or len(sys.argv) < 3):
+
+    if(len(sys.argv) == 1):
+        now = datetime.now()
+        month = now.month
+        year = now.year
+    elif(len(sys.argv) == 3):
         try:
             month = int(sys.argv[1])
             year = int(sys.argv[2])
         except Exception as e:
             print("Vääränlainen syöte, käytä: python save_to_excel.py <month> <year>")
             sys.exit(1)
+    else:
+        print("Vääränlainen syöte, käytä: python save_to_excel.py <month> <year>")
+        sys.exit(1)
 
     if(month <= 0 or month > 12):
             print(f"Annoitte viallisen kuukauden {month} annathan kuukauden välillä 1-12")
-            exit(1)
+            sys.exit(1)
     if(year <= 2020 or year > 2030):
-            print(f"Annoitte viallisen vuoden {month} eli liian iso tai pieni")
-            exit(1)
+            print(f"Annoitte viallisen vuoden {year} eli liian iso tai pieni")
+            sys.exit(1)
 
     #while True:
     #    month = int(input("Give month number of the month you wish to get activities (e.g 1,2,3...12)\n > "))
