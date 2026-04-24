@@ -85,6 +85,8 @@ if __name__ == "__main__":
     after = "1/7/2025" 
     unix_before = change_timestamp_to_unix(before)
     unix_after = change_timestamp_to_unix(after)
+
+    get_athlete_info(get_access_token())
     
     
     #try:
