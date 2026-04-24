@@ -1,4 +1,7 @@
 from retrieve import get_activities_by_time, get_access_token
+from refresh_tokens import refresh_tokens, save_tokens_to_env
+from datetime import datetime
+import sys
 from methods import convert_distance_to_km, convert_moving_time_to_hms, average_speed_min_per_km, maxspeed_miles_to_km, get_file_path
 import pandas as pd
 import calendar
@@ -108,19 +111,42 @@ def get_months_activity(access_token, month, year):
 if __name__ == "__main__":
     #before = "1/7/2025"
     #after = "1/6/2025"
-    while True:
-        month = int(input("Give month number of the month you wish to get activities (e.g 1,2,3...12)\n > "))
-        if(month <= 0 or month > 12):
-            print(f"Annoitte viallisen kuukauden {month}")
-            continue
-        break
-        
-    year = int(input("Give the months year (e.g 2023,2024...2042)\n >"))
+    if(len(sys.argv) > 1 or len(sys.argv) < 3):
+        try:
+            month = int(sys.argv[1])
+            year = int(sys.argv[2])
+        except Exception as e:
+            print("Vääränlainen syöte, käytä: python save_to_excel.py <month> <year>")
+            sys.exit(1)
+
+    if(month <= 0 or month > 12):
+            print(f"Annoitte viallisen kuukauden {month} annathan kuukauden välillä 1-12")
+            exit(1)
+    if(year <= 2020 or year > 2030):
+            print(f"Annoitte viallisen vuoden {month} eli liian iso tai pieni")
+            exit(1)
+
+    #while True:
+    #    month = int(input("Give month number of the month you wish to get activities (e.g 1,2,3...12)\n > "))
+    #    if(month <= 0 or month > 12):
+    #        print(f"Annoitte viallisen kuukauden {month}")
+    #        continue
+    #    break
+    #    
+    #year = int(input("Give the months year (e.g 2023,2024...2042)\n >"))
+
+    try:
+        access, refresh = refresh_tokens()
+        #print("access token: " + access + " ja \n refresh token: " + refresh)
+        save_tokens_to_env(access, refresh)
+    except Exception as e:
+        print(e)
+
     try:
         access_token = get_access_token()
         print("Access token retrieved successfully.")
         print(f"Access Token: {access_token}")
-        get_months_activity(access_token, month,year)
+        get_months_activity(access_token, month, year)
         #athlete_info = get_athlete_info(access_token)
         #latest_activity = get_latest_activity(access_token)
         #save_to_excel(latest_activity, athlete_info)
